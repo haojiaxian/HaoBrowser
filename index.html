@@ -79,6 +79,7 @@
   .safe{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:2px;font-size:12.5px;color:#6f83a0;flex-wrap:wrap}
   .safe i{display:inline-flex;align-items:center;gap:7px;font-style:normal}
   .safe i::before{content:"";width:6px;height:6px;border-radius:50%;background:#31d0aa;box-shadow:0 0 10px #31d0aa}
+  .hint{font-size:12px;color:#5d7089;margin-top:2px}
 
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:64px 0 0}
   .card{padding:22px 20px;border-radius:18px;border:1px solid var(--line);
@@ -187,6 +188,7 @@
       <div class="safe">
         <i>无捆绑</i><i>无广告</i><i>不改默认设置</i><i>系统「应用和功能」可卸载</i>
       </div>
+      <div class="hint">点下载会自动挑最快线路，下载期间别关这个页面，结束后直接存成 exe</div>
     </div>
   </section>
 
@@ -275,18 +277,67 @@
 
   function mb(n) { return (n / 1048576).toFixed(0); }
 
+  // 本地打开时直接给本地安装包，线上走分片下载
+  if (!onPages) {
+    btn.addEventListener('click', function () {
+      location.href = '下载/Hao浏览器_安装包_v1.2.1.exe';
+    });
+    return;
+  }
+
+  var HOSTS = [
+    '',
+    'https://fastly.jsdelivr.net/gh/haojiaxian/HaoBrowser@main/',
+    'https://cdn.jsdelivr.net/gh/haojiaxian/HaoBrowser@main/',
+    'https://gcore.jsdelivr.net/gh/haojiaxian/HaoBrowser@main/'
+  ];
+
+  // 用手机版那 6.5MB 文件试探每条线路的速度，挑最快的
+  async function pickHost() {
+    var best = null, bestScore = -1;
+    for (var i = 0; i < HOSTS.length; i++) {
+      var t0 = performance.now();
+      try {
+        var ctl = new AbortController();
+        var timer = setTimeout(function () { ctl.abort(); }, 9000);
+        var res = await fetch(HOSTS[i] + 'dl/HaoBrowser-Android-v1.0.apk', { signal: ctl.signal });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        var n = 0, reader = res.body.getReader();
+        while (true) {
+          var r = await reader.read();
+          if (r.done) break;
+          n += r.value.length;
+          if (n > 1200000) { ctl.abort(); break; }
+        }
+        var score = n / Math.max(1, performance.now() - t0);
+        if (score > bestScore) { bestScore = score; best = HOSTS[i]; }
+      } catch (e) { /* 这条线路不行，换下一条 */ }
+    }
+    return best === null ? '' : best;
+  }
+
   btn.addEventListener('click', async function () {
     if (busy) return;
     busy = true;
     box.classList.add('show');
     fill.style.width = '0%';
-    pct.textContent = '正在连接…';
+    pct.textContent = '正在选择最快的下载线路…';
     var chunks = [];
     var got = 0;
+    var host = await pickHost();
+    var t0 = performance.now(), lastT = t0, lastGot = 0;
     try {
       for (var i = 1; i <= MAXP && got < TOTAL; i++) {
-        var res = await fetch('dl/setup.p' + i, { cache: 'force-cache' });
-        if (!res.ok) throw new Error('第 ' + i + ' 片下载失败（' + res.status + '）');
+        var res = null;
+        var tried = [host].concat(HOSTS);
+        for (var k = 0; k < tried.length; k++) {
+          try {
+            var rr = await fetch(tried[k] + 'dl/setup.p' + i, { cache: 'force-cache' });
+            if (rr.ok) { res = rr; host = tried[k]; break; }
+          } catch (e) { }
+        }
+        if (!res) throw new Error('第 ' + i + ' 片下载失败');
         var reader = res.body.getReader();
         while (true) {
           var r = await reader.read();
@@ -294,7 +345,15 @@
           chunks.push(r.value);
           got += r.value.length;
           fill.style.width = Math.min(100, (got / TOTAL) * 100).toFixed(1) + '%';
-          pct.textContent = '已下载 ' + mb(got) + ' / ' + mb(TOTAL) + ' MB';
+          var now = performance.now();
+          if (now - lastT > 500) {
+            var kbs = (got - lastGot) / 1024 / ((now - lastT) / 1000);
+            var left = kbs > 1 ? Math.round((TOTAL - got) / 1024 / kbs) : 0;
+            pct.textContent = '已下载 ' + mb(got) + ' / ' + mb(TOTAL) + ' MB · ' +
+              (kbs > 1024 ? (kbs / 1024).toFixed(1) + ' MB/s' : Math.round(kbs) + ' KB/s') +
+              (left > 5 ? ' · 还需约 ' + (left > 90 ? Math.round(left / 60) + ' 分钟' : left + ' 秒') : '');
+            lastT = now; lastGot = got;
+          }
         }
       }
       if (got < TOTAL) throw new Error('文件不完整');
