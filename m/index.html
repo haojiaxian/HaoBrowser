@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hao 浏览器</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hao 浏览器">
+<meta name="theme-color" content="#05070d">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:radial-gradient(120% 60% at 50% -10%,rgba(56,189,248,.28),rgba(5,7,13,0) 60%),
+               radial-gradient(90% 50% at 100% 20%,rgba(139,124,246,.20),rgba(5,7,13,0) 60%),
+               #05070d;
+    color:#eaf2ff;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    padding:calc(env(safe-area-inset-top) + 46px) 20px calc(env(safe-area-inset-bottom) + 92px);
+    display:flex;flex-direction:column;
+  }
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:34px}
+  .top img{width:34px;height:34px;border-radius:9px}
+  .top b{font-size:15px;font-weight:600;letter-spacing:.2px}
+  .top i{margin-left:auto;font-style:normal;font-size:11px;color:#6d829e;
+    border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:4px 10px}
+
+  .search{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .search input{flex:1;background:none;border:none;outline:none;color:#eaf2ff;font-size:16px;font-family:inherit}
+  .search input::placeholder{color:#6d829e}
+  .search svg{width:19px;height:19px;stroke:#7fa6cf;fill:none;stroke-width:2;flex:none}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;
+    padding:16px 8px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    transition:transform .15s ease,background .15s ease}
+  .tile:active{transform:scale(.96);background:rgba(56,189,248,.14)}
+  .tile img{width:44px;height:44px;border-radius:11px;object-fit:cover}
+  .tile span{font-size:12.5px;color:#c3d5ea}
+
+  .note{margin-top:auto;padding-top:34px;text-align:center;font-size:11.5px;color:#54677f;line-height:1.8}
+
+  .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);
+    display:flex;gap:8px;padding:7px;border-radius:999px;
+    background:rgba(16,24,38,.86);border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.9)}
+  .bar button{width:46px;height:46px;border:none;border-radius:50%;background:transparent;color:#b9cde5;
+    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .bar button:active{background:rgba(56,189,248,.18)}
+  .bar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+  <div class="top">
+    <img src="../assets/icon-512.png" alt="Hao">
+    <b>Hao 浏览器</b>
+    <i>iOS 网页版</i>
+  </div>
+
+  <form class="search" id="f">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" placeholder="搜索或输入网址" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+  </form>
+
+  <div class="grid">
+    <a class="tile" href="https://www.baidu.com"><img src="../assets/m/baidu_96.png" alt=""><span>百度</span></a>
+    <a class="tile" href="https://m.bilibili.com"><img src="../assets/m/bilibili_96.png" alt=""><span>哔哩哔哩</span></a>
+    <a class="tile" href="https://github.com/haojiaxian"><img src="../assets/m/github_96.png" alt=""><span>GitHub</span></a>
+    <a class="tile" href="https://haojiaxian.github.io/M-C/"><img src="../assets/m/mc_96.png" alt=""><span>我的世界</span></a>
+    <a class="tile" href="https://ifdian.net/a/hao0mc"><img src="../assets/m/ifdian_96.png" alt=""><span>爱发电</span></a>
+    <a class="tile" href="../index.html"><img src="../assets/m/hao_96.png" alt=""><span>下载电脑版</span></a>
+  </div>
+
+  <div class="note">Hao 浏览器 · iOS 主屏幕版<br>内容取自 haojiaxian.github.io</div>
+
+  <div class="bar">
+    <button id="back" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+    <button id="home" aria-label="首页"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></button>
+    <button id="reload" aria-label="刷新"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+
+<script>
+  var HOME = location.href.split('#')[0];
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = document.getElementById('q').value.trim();
+    if (!q) return;
+    if (/^[a-z]+:\/\//i.test(q)) { location.href = q; return; }
+    if (/^[\w-]+(\.[\w-]+)+(\/|$)/.test(q)) { location.href = 'https://' + q; return; }
+    location.href = 'https://www.baidu.com/s?wd=' + encodeURIComponent(q);
+  });
+  document.getElementById('back').onclick = function () { history.back(); };
+  document.getElementById('home').onclick = function () { location.href = HOME; };
+  document.getElementById('reload').onclick = function () { location.reload(); };
+</script>
+</body>
+</html>
