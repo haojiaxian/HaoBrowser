@@ -103,6 +103,9 @@
     background:linear-gradient(135deg,#7ddcff,#38bdf8 60%,#6ea8ff);
     box-shadow:0 12px 26px -12px rgba(56,189,248,.8);white-space:nowrap}
   .phone .go:hover{filter:brightness(1.06)}
+  .phone.ios{background:linear-gradient(120deg,rgba(139,124,246,.14),rgba(56,189,248,.08) 58%,rgba(255,255,255,.02))}
+  .phone.ios .go{background:linear-gradient(135deg,#b6a8ff,#8b7cf6 60%,#6ea8ff);color:#0a0820;
+    box-shadow:0 12px 26px -12px rgba(139,124,246,.85)}
 
   .section-title{display:flex;align-items:center;gap:10px;margin:56px 0 16px;font-size:17px;font-weight:700}
   .section-title span{width:4px;height:16px;border-radius:2px;background:linear-gradient(180deg,var(--a1),var(--a2))}
@@ -201,6 +204,33 @@
     <div class="card"><h3><span class="dot"></span>下载管理</h3><p>进度、打开、定位文件夹，一个面板全搞定。</p></div>
   </section>
 
+  <div class="section-title"><span></span>换设备用</div>
+  <section class="phone ios">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>
+      </svg>
+    </div>
+    <div>
+      <h2>iPhone / iPad</h2>
+      <p>iOS 装不了 .ipa（要 Apple 开发者签名），所以做成主屏幕网页 App：全屏、无地址栏</p>
+    </div>
+    <a class="go" id="dl-ios" href="#" download>安装到主屏幕</a>
+  </section>
+
+  <section class="phone">
+    <div class="pic">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>
+      </svg>
+    </div>
+    <div>
+      <h2>手机版 · 安卓</h2>
+      <p>安卓 5.0 以上 · 6.5 MB · 用手机自带内核，安装包很小</p>
+    </div>
+    <a class="go" id="dl-apk2" href="#" download>下载 APK</a>
+  </section>
+
   <div class="section-title"><span></span>安装与卸载</div>
   <div class="panels">
     <div class="panel">
@@ -221,6 +251,15 @@
     </div>
   </div>
 
+  <div class="section-title"><span></span>iPhone 怎么装</div>
+  <div class="panel">
+    <ol class="steps">
+      <li>用 iPhone 自带的 <b>Safari</b> 打开本页，点上面的「安装到主屏幕」，下载描述文件。</li>
+      <li>打开「设置」，最上面会多出<b>已下载描述文件</b>，点进去 → 右上「安装」→ 输锁屏密码。</li>
+      <li>回到主屏幕，就多了一个「Hao 浏览器」图标，点开是全屏页面（自带返回 / 首页 / 刷新），在设置里删掉这个描述文件即可移除。</li>
+    </ol>
+  </div>
+
   <div class="section-title"><span></span>更新内容</div>
   <div class="panel">
     <ul class="log">
@@ -231,21 +270,7 @@
     </ul>
   </div>
 
-  <section class="phone">
-    <div class="pic">
-      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>
-      </svg>
-    </div>
-    <div>
-      <h2>手机版 · 安卓</h2>
-      <p>安卓 5.0 以上 · 6.5 MB · 用手机自带内核，安装包很小</p>
-    </div>
-    <a class="go" id="dl-apk2" href="#" download>下载 APK</a>
-  </section>
-
-  <section class="preview">
-    <div class="frame">
+  <section class="preview">    <div class="frame">
       <div class="bar">
         <b></b><b></b><b></b>
         <em>新标签页 · 雪景云杉动态壁纸</em>
@@ -268,6 +293,7 @@
   var apkUrl = onPages ? 'dl/HaoBrowser-Android-v1.0.apk' : '下载/Hao浏览器_手机版_v1.0.apk';
   document.getElementById('dl-apk').href = apkUrl;
   document.getElementById('dl-apk2').href = apkUrl;
+  document.getElementById('dl-ios').href = onPages ? 'dl/HaoBrowser-iOS.mobileconfig' : '下载/Hao浏览器_iOS版.mobileconfig';
 
   var busy = false;
   var btn = document.getElementById('dl-main');
