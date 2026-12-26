@@ -159,7 +159,7 @@
       <img src="assets/icon-512.png" alt="Hao 浏览器">
       <b>Hao 浏览器</b>
     </div>
-    <div class="badge">Windows 版 · v1.2.1</div>
+    <div class="badge">Windows 版 · v1.3.0</div>
   </header>
 
   <section class="hero">
@@ -184,7 +184,7 @@
 
       <div class="alt">
         <a href="#" id="dl-apk" download>手机版 APK · 6.5 MB</a>
-        <a href="https://github.com/haojiaxian/HaoBrowser/releases/download/v1.2.1/HaoBrowser-Setup-v1.2.1.exe">GitHub 直链（单个文件）</a>
+        <a href="https://github.com/haojiaxian/HaoBrowser/releases/download/v1.3.0/HaoBrowser-Setup-v1.3.0.exe">GitHub 直链（单个文件）</a>
         <a href="https://github.com/haojiaxian/HaoBrowser/releases">全部版本</a>
       </div>
 
@@ -196,6 +196,7 @@
   </section>
 
   <section class="features">
+    <div class="card"><h3><span class="dot"></span>Hao AI 助手</h3><p>右侧边栏一键唤出，能聊天、能读当前网页做总结，Ctrl+J 开关。</p></div>
     <div class="card"><h3><span class="dot"></span>多标签浏览</h3><p>标签可拖动排序，中键关闭，Ctrl+Tab 快速切换。</p></div>
     <div class="card"><h3><span class="dot"></span>书签与历史</h3><p>地址栏一键收藏，历史随时搜索，随手清理。</p></div>
     <div class="card"><h3><span class="dot"></span>深浅模式</h3><p>浅色 / 深色 / 跟随系统，界面与新标签页一起切换。</p></div>
@@ -237,7 +238,7 @@
       <h4>安装 · 大约三分钟</h4>
       <ol class="steps">
         <li>点上面的「下载安装包」，等进度走完，浏览器会自动开始保存文件。</li>
-        <li>双击 <code>Hao浏览器_安装包_v1.2.1.exe</code>，弹出系统提示时点「是」。</li>
+        <li>双击 <code>Hao浏览器_安装包_v1.3.0.exe</code>，弹出系统提示时点「是」。</li>
         <li>点「立即安装」，一分钟装好，桌面和开始菜单就有「Hao 浏览器」了。</li>
       </ol>
     </div>
@@ -249,6 +250,16 @@
         <li>只卸程序，书签和历史记录留在 <code>%APPDATA%\Hao浏览器</code>，重装后还在。</li>
       </ol>
     </div>
+  </div>
+
+  <div class="section-title"><span></span>Hao AI 怎么开</div>
+  <div class="panel">
+    <ol class="steps">
+      <li>打开浏览器，点右上角的 ✨ 按钮（或按 <b>Ctrl+J</b>），右侧滑出 Hao AI 侧边栏。</li>
+      <li>第一次要填接口，任意 OpenAI 兼容服务都行：服务地址填 <code>https://api.deepseek.com/v1</code>、模型填 <code>deepseek-chat</code>、再贴你自己的 API Key。</li>
+      <li>点「保存并启用」，之后直接打字问；点「总结本页」它会先读当前网页正文，再让模型给你分条结论。</li>
+      <li>Key 只存在本机 <code>%APPDATA%\Hao浏览器\data\ai.json</code>，对话只放在内存里，关掉浏览器就清空。</li>
+    </ol>
   </div>
 
   <div class="section-title"><span></span>iPhone 怎么装</div>
@@ -263,6 +274,7 @@
   <div class="section-title"><span></span>更新内容</div>
   <div class="panel">
     <ul class="log">
+      <li><b>v1.3.0</b> · 新增 <b>Hao AI 助手</b>侧边栏（Ctrl+J）：填自己的 Key 就能对话、总结当前网页、译成中文；Key 只存本机，不上传。</li>
       <li><b>v1.2.1</b> · 卸载器改为只卸程序，书签、历史、设置一律保留，不再误删数据；下载页改为本站直接下载。</li>
       <li><b>v1.2.0</b> · 改为系统级安装（Program Files + 系统卸载登记），「设置 → 应用」里能查到并卸载，随程序带卸载器。</li>
       <li><b>v1.1.0</b> · 新增浅色 / 深色 / 跟随系统三档主题，Edge 风格设置页（外观、常规、隐私与数据、下载、关于）。</li>
@@ -280,14 +292,14 @@
   </section>
 
   <footer>
-    Hao 浏览器 v1.2.1 · Chromium 内核<br>
+    Hao 浏览器 v1.3.0 · Chromium 内核<br>
     © 2026 HKC 团队
   </footer>
 </div>
 
 <script>
 (function () {
-  var TOTAL = 170450998;          // 安装包原始大小（字节）
+  var TOTAL = 170456120;          // 安装包原始大小（字节）
   var MAXP = 40;                  // 最多取 40 片
   var onPages = location.hostname.indexOf('github.io') >= 0;
   var apkUrl = onPages ? 'dl/HaoBrowser-Android-v1.0.apk' : '下载/Hao浏览器_手机版_v1.0.apk';
@@ -306,7 +318,7 @@
   // 本地打开时直接给本地安装包，线上走分片下载
   if (!onPages) {
     btn.addEventListener('click', function () {
-      location.href = '下载/Hao浏览器_安装包_v1.2.1.exe';
+      location.href = '下载/Hao浏览器_安装包_v1.3.0.exe';
     });
     return;
   }
@@ -387,7 +399,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'Hao浏览器_安装包_v1.2.1.exe';
+      a.download = 'Hao浏览器_安装包_v1.3.0.exe';
       document.body.appendChild(a);
       a.click();
       a.remove();
