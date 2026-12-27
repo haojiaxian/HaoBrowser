@@ -317,6 +317,7 @@
 (function () {
   var TOTAL = 170466221;          // 安装包原始大小（字节）
   var MAXP = 40;                  // 最多取 40 片
+  var PART_DIR = 'dl/v150/';      // 版本目录：换版本时一起改，避免 CDN 缓存旧分片
   var onPages = location.hostname.indexOf('github.io') >= 0;
   var apkUrl = onPages ? 'dl/HaoBrowser-Android-v1.0.apk' : '下载/Hao浏览器_手机版_v1.0.apk';
   document.getElementById('dl-apk').href = apkUrl;
@@ -387,7 +388,7 @@
         var tried = [host].concat(HOSTS);
         for (var k = 0; k < tried.length; k++) {
           try {
-            var rr = await fetch(tried[k] + 'dl/setup.p' + i, { cache: 'force-cache' });
+            var rr = await fetch(tried[k] + PART_DIR + 'setup.p' + i, { cache: 'no-cache' });
             if (rr.ok) { res = rr; host = tried[k]; break; }
           } catch (e) { }
         }
