@@ -159,7 +159,7 @@
       <img src="assets/icon-512.png" alt="Hao 浏览器">
       <b>Hao 浏览器</b>
     </div>
-    <div class="badge">Windows 版 · v1.3.0</div>
+    <div class="badge">Windows 版 · v1.4.0</div>
   </header>
 
   <section class="hero">
@@ -184,7 +184,7 @@
 
       <div class="alt">
         <a href="#" id="dl-apk" download>手机版 APK · 6.5 MB</a>
-        <a href="https://github.com/haojiaxian/HaoBrowser/releases/download/v1.3.0/HaoBrowser-Setup-v1.3.0.exe">GitHub 直链（单个文件）</a>
+        <a href="https://github.com/haojiaxian/HaoBrowser/releases/download/v1.4.0/HaoBrowser-Setup-v1.4.0.exe">GitHub 直链（单个文件）</a>
         <a href="https://github.com/haojiaxian/HaoBrowser/releases">全部版本</a>
       </div>
 
@@ -196,6 +196,7 @@
   </section>
 
   <section class="features">
+    <div class="card"><h3><span class="dot"></span>HAO 工作</h3><p>侧栏切到「HAO 工作」，一句话让它开程序、开网页、查文件、写笔记，动作在下面一条条列出来。</p></div>
     <div class="card"><h3><span class="dot"></span>Hao AI 助手</h3><p>右侧边栏一键唤出，能聊天、能读当前网页做总结，Ctrl+J 开关。</p></div>
     <div class="card"><h3><span class="dot"></span>多标签浏览</h3><p>标签可拖动排序，中键关闭，Ctrl+Tab 快速切换。</p></div>
     <div class="card"><h3><span class="dot"></span>书签与历史</h3><p>地址栏一键收藏，历史随时搜索，随手清理。</p></div>
@@ -238,7 +239,7 @@
       <h4>安装 · 大约三分钟</h4>
       <ol class="steps">
         <li>点上面的「下载安装包」，等进度走完，浏览器会自动开始保存文件。</li>
-        <li>双击 <code>Hao浏览器_安装包_v1.3.0.exe</code>，弹出系统提示时点「是」。</li>
+        <li>双击 <code>Hao浏览器_安装包_v1.4.0.exe</code>，弹出系统提示时点「是」。</li>
         <li>点「立即安装」，一分钟装好，桌面和开始菜单就有「Hao 浏览器」了。</li>
       </ol>
     </div>
@@ -250,6 +251,16 @@
         <li>只卸程序，书签和历史记录留在 <code>%APPDATA%\Hao浏览器</code>，重装后还在。</li>
       </ol>
     </div>
+  </div>
+
+<div class="section-title"><span></span>HAO 工作 怎么用</div>
+  <div class="panel">
+    <ol class="steps">
+      <li>先按下面四步填好 Key（HAO 工作 和 Hao AI 共用同一份设置）。</li>
+      <li>打开右侧栏，点顶上的 <b>HAO 工作</b> 标签，侧栏会变宽一点。</li>
+      <li>直接说人话：「打开计算器」「把桌面上的东西列出来」「在文档里建个今天的计划」。</li>
+      <li>它每做一步都会弹一条记录（✓ 打开程序 计算器），最后用一两句话说明结果。写文件只写进 <code>文档\HAO工作</code>，不会动你别的文件。</li>
+    </ol>
   </div>
 
   <div class="section-title"><span></span>Hao AI 怎么开</div>
@@ -274,6 +285,7 @@
   <div class="section-title"><span></span>更新内容</div>
   <div class="panel">
     <ul class="log">
+      <li><b>v1.4.0</b> · 新增 <b>HAO 工作</b>模式：侧栏一键切换，能让它打开程序 / 网页 / 文件夹、列目录、找文件、读文本，并把笔记、计划、代码写进 <code>文档\HAO工作</code>；每一步动作都以记录形式列出来，不做命令行执行，也不碰工作目录以外的文件。</li>
       <li><b>v1.3.0</b> · 新增 <b>Hao AI 助手</b>侧边栏（Ctrl+J）：填自己的 Key 就能对话、总结当前网页、译成中文；Key 只存本机，不上传。</li>
       <li><b>v1.2.1</b> · 卸载器改为只卸程序，书签、历史、设置一律保留，不再误删数据；下载页改为本站直接下载。</li>
       <li><b>v1.2.0</b> · 改为系统级安装（Program Files + 系统卸载登记），「设置 → 应用」里能查到并卸载，随程序带卸载器。</li>
@@ -292,14 +304,14 @@
   </section>
 
   <footer>
-    Hao 浏览器 v1.3.0 · Chromium 内核<br>
+    Hao 浏览器 v1.4.0 · Chromium 内核<br>
     © 2026 HKC 团队
   </footer>
 </div>
 
 <script>
 (function () {
-  var TOTAL = 170456120;          // 安装包原始大小（字节）
+  var TOTAL = 170461014;          // 安装包原始大小（字节）
   var MAXP = 40;                  // 最多取 40 片
   var onPages = location.hostname.indexOf('github.io') >= 0;
   var apkUrl = onPages ? 'dl/HaoBrowser-Android-v1.0.apk' : '下载/Hao浏览器_手机版_v1.0.apk';
@@ -318,7 +330,7 @@
   // 本地打开时直接给本地安装包，线上走分片下载
   if (!onPages) {
     btn.addEventListener('click', function () {
-      location.href = '下载/Hao浏览器_安装包_v1.3.0.exe';
+      location.href = '下载/Hao浏览器_安装包_v1.4.0.exe';
     });
     return;
   }
@@ -399,7 +411,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = 'Hao浏览器_安装包_v1.3.0.exe';
+      a.download = 'Hao浏览器_安装包_v1.4.0.exe';
       document.body.appendChild(a);
       a.click();
       a.remove();
